@@ -1,0 +1,49 @@
+{
+    "version": "1.0.62",
+    "description": "Modern file manager for Windows with multi-pane browsing, indexing and rich previews",
+    "homepage": "https://github.com/jimmgreen/pulse",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/jimmgreen/pulse/releases/download/v1.0.62/PulseSetup-1.0.62.exe",
+            "hash": "951b5d2a88418965638189da08a2d8fb17e53fc5a5298f4be8e5e49ed1a9e117"
+        }
+    },
+    "installer": {
+        "script": [
+            "$pkg = Join-Path $dir $fname",
+            "$tmp = Join-Path $dir 'pulse-unpack'",
+            "New-Item -ItemType Directory -Force -Path $tmp | Out-Null",
+            "& 7z x -y -bso0 -bsp0 $pkg \"-o$tmp\" | Out-Null",
+            "$global:LASTEXITCODE = 0",
+            "$inner = Get-ChildItem -LiteralPath $tmp -File | Select-Object -First 1",
+            "if (!$inner) { throw 'PPKM payload not found' }",
+            "$bytes = [System.IO.File]::ReadAllBytes($inner.FullName)",
+            "$start = [Array]::IndexOf($bytes, [byte]0x7B)",
+            "if ($start -lt 0) { throw 'PPKM header not found' }",
+            "$end = -1",
+            "for ($i = $start; $i -lt $bytes.Length - 2; $i++) { if ($bytes[$i] -eq 0x7D -and $bytes[$i + 1] -eq 0x5D -and $bytes[$i + 2] -eq 0x7D) { $end = $i + 2; break } }",
+            "if ($end -lt 0) { throw 'PPKM header end not found' }",
+            "$header = [System.Text.Encoding]::UTF8.GetString($bytes, $start, $end - $start + 1)",
+            "$package = $header | ConvertFrom-Json",
+            "$offset = $end + 1",
+            "foreach ($file in $package.files) { $dest = Join-Path $dir ($file.path -replace '/', '\\'); $parent = Split-Path $dest; if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }; $chunk = New-Object byte[] $file.size; [Buffer]::BlockCopy($bytes, $offset, $chunk, 0, $file.size); [System.IO.File]::WriteAllBytes($dest, $chunk); $offset += $file.size }",
+            "Remove-Item -LiteralPath $tmp, $pkg -Force -Recurse -ErrorAction Ignore"
+        ]
+    },
+    "bin": "pulse.exe",
+    "shortcuts": [
+        [
+            "pulse.exe",
+            "Pulse"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/jimmgreen/pulse/releases/download/v$version/PulseSetup-$version.exe"
+            }
+        }
+    }
+}
