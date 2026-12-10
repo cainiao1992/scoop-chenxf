@@ -1,16 +1,16 @@
 {
-    "version": "0.12.1",
+    "version": "0.12.3",
     "description": "Fast, GPU-rendered file explorer for Windows",
     "homepage": "https://github.com/Koimsurai/Arke",
     "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.12.1/arke-0.12.1.exe#/arke.exe",
-            "hash": "9b8949e56f38e6b3cbd7def570950fa05612145151092f4077c7752bced029f6"
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.12.3/arke-0.12.3.exe#/arke.exe",
+            "hash": "961a3376eb408df4acb08a6335c090e6407ec81d4bf93bbf3296d02ba75420cc"
         },
         "arm64": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.12.1/arke-0.12.1-arm64.exe#/arke.exe",
-            "hash": "06673a0caa6426d9bf472a9e92baf87d71b2ed563761d9348fab0723459fc013"
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.12.3/arke-0.12.3-arm64.exe#/arke.exe",
+            "hash": "20e354794987026b0ef9db410d9a7a020a4204eb0f1175e71c4a7645927eddd3"
         }
     },
     "bin": "arke.exe",
