@@ -1,15 +1,15 @@
 {
-    "version": "1.1024",
+    "version": "1.1025",
     "description": "Agent-first decompiler designed to be refined by other agents",
     "homepage": "https://github.com/Noelo-Lab/kuna",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Noelo-Lab/kuna/releases/download/v1.1024/kuna-v1.1024-windows-x86_64.zip",
-            "hash": "f089b7fe6689322c5dda1a435766af0d6787292cce4517eec7cd3b0c77208efe"
+            "url": "https://github.com/Noelo-Lab/kuna/releases/download/v1.1025/kuna-v1.1025-windows-x86_64.zip",
+            "hash": "9155a4844bc3e989119acc3c864064402062908fdeb16936fe192aacb6ecd69f"
         }
     },
-    "extract_dir": "kuna-v1.1024-windows-x86_64",
+    "extract_dir": "kuna-v1.1025-windows-x86_64",
     "bin": "kuna.exe",
     "checkver": "github",
     "autoupdate": {
